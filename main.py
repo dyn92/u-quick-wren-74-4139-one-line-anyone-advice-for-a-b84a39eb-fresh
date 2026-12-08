@@ -15,6 +15,12 @@ ENTRY = (
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def check_length(text: str) -> None:
+    """Check that the entry length stays inside the allowed range."""
+    if not 1 <= len(text) <= 140:
+        raise ValueError("entry length out of range")
+
+
 def validate(text: str) -> None:
     """Check that the entry is exactly one clean sentence of sane length."""
     if text != text.strip():
@@ -23,8 +29,9 @@ def validate(text: str) -> None:
         raise ValueError("entry must fit on a single line")
     if not text.endswith(".") or text.count(".") != 1:
         raise ValueError("entry must be exactly one sentence")
-    if not 1 <= len(text) <= 140:
-        raise ValueError("entry length out of range")
+    if not text[0].isupper():
+        raise ValueError("entry must start with a capital letter")
+    check_length(text)
 
 
 def main() -> None:
